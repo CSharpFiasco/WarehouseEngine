@@ -10,6 +10,7 @@ using Scalar.AspNetCore;
 using WarehouseEngine.Api.Configuration;
 using WarehouseEngine.Api.Endpoints;
 using WarehouseEngine.Api.Examples;
+using WarehouseEngine.Api.HealthChecks;
 using WarehouseEngine.Api.Middleware.Auth;
 using WarehouseEngine.Application.Implementations;
 using WarehouseEngine.Application.Interfaces;
@@ -36,6 +37,8 @@ public class Program
         var connectionString = builder.Configuration.GetConnectionString("WarehouseEngine")
             ?? throw new ArgumentException("Connection string is not in the app settings");
         services.AddDbContext<IWarehouseEngineContext, WarehouseEngineContext>(options => options.UseSqlServer(connectionString));
+        services.AddHealthChecks()
+            .AddCheck<DatabaseHealthCheck>("database");
 
         // For Identity
         services.AddIdentity<IdentityUser, IdentityRole>()
@@ -170,6 +173,7 @@ public class Program
 
         app.UseAuthorization();
 
+        app.MapHealthChecks("/health/ready");
 
         app.MapControllers();
         AuthenticateEndpoints.Map(app);

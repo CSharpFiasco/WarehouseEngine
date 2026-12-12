@@ -211,6 +211,7 @@ package.g.props
 
 # Additional obj directory patterns to prevent future issues
 **/obj/**/package.g.props
+/src/WarehouseEngine.UI/obj*/
 
 # Nuget personal access tokens and Credentials
 nuget.config

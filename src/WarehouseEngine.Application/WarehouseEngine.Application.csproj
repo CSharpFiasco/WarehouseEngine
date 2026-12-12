@@ -15,7 +15,7 @@
     <PackageReference Include="UUIDNext" Version="4.2.4" />
 
     <!-- Override -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
   </ItemGroup>
 
 </Project>
